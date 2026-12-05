@@ -4,7 +4,7 @@ Guidance for coding agents in this repository.
 
 ## About
 
-`lloc/msls-integration` is a small Composer library for themes and plugins built on the Multisite Language Switcher: language links of the current content (`LanguageLinks`), the markup of a lightweight language switcher (`Switcher`) and its script and base styles (`Assets`, files in `assets/`). Namespace `lloc\MslsIntegration\`, code in `src/`. Public on GitHub as `lloc/MslsIntegration` (like `MslsSelect`, `MslsMenu`), installed through a `vcs` repository entry (not on Packagist).
+`lloc/msls-integration` is a small Composer library for themes and plugins built on the Multisite Language Switcher: language links of the current content (`LanguageLinks`), the markup of a lightweight language switcher (`Switcher`) and its script and base styles (`Assets`, files in `assets/`). Namespace `lloc\MslsIntegration\`, code in `src/`. Public on GitHub as `lloc/MslsIntegration` (like `MslsSelect`, `MslsMenu`) and on Packagist as `lloc/msls-integration`.
 
 ## Commands
 

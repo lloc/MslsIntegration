@@ -6,17 +6,8 @@ Works for any number of languages, in the order configured in MLS. Without MLS, 
 
 ## Install
 
-The package is not on Packagist. Add the GitHub repository to your plugin's `composer.json`:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/lloc/MslsIntegration" }
-    ],
-    "require": {
-        "lloc/msls-integration": "dev-main"
-    }
-}
+```bash
+composer require lloc/msls-integration
 ```
 
 It ships a script and base styles and builds their URLs with `plugins_url()`, so it has to live inside a plugin (its `vendor/`).
