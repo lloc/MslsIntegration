@@ -1,9 +1,9 @@
 /**
- * Ploetner language switcher: close it on outside click or Escape.
+ * MLS integration, language switcher: close it on outside click or Escape.
  * The switcher itself is a plain <details> element and works without this.
  */
 ( function () {
-	const selector = 'details.ploetner-lang';
+	const selector = 'details.msls-switcher';
 
 	document.addEventListener( 'click', function ( event ) {
 		document.querySelectorAll( selector + '[open]' ).forEach( function ( el ) {

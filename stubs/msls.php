@@ -4,7 +4,7 @@
  *
  * For static analysis only (phpstan.neon.dist scanFiles), never loaded.
  *
- * @package PloetnerLanguage
+ * @package MslsIntegration
  */
 
 namespace lloc\Msls\Blog {

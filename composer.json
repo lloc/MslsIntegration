@@ -1,6 +1,6 @@
 {
-    "name": "lloc/ploetner-language",
-    "description": "Language links and the language switcher for the Ploetner sites, built on the Multisite Language Switcher.",
+    "name": "lloc/msls-integration",
+    "description": "Language links and a lightweight language switcher for themes and plugins built on the Multisite Language Switcher.",
     "type": "library",
     "license": "GPL-2.0-or-later",
     "authors": [
@@ -26,12 +26,12 @@
     },
     "autoload": {
         "psr-4": {
-            "lloc\\PloetnerLanguage\\": "src/"
+            "lloc\\MslsIntegration\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "lloc\\PloetnerLanguageTests\\": "tests/"
+            "lloc\\MslsIntegrationTests\\": "tests/"
         }
     },
     "config": {

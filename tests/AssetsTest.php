@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace lloc\PloetnerLanguageTests;
+namespace lloc\MslsIntegrationTests;
 
 use Brain\Monkey;
 use Brain\Monkey\Actions;
 use Brain\Monkey\Functions;
-use lloc\PloetnerLanguage\Assets;
+use lloc\MslsIntegration\Assets;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \lloc\PloetnerLanguage\Assets
+ * @covers \lloc\MslsIntegration\Assets
  */
 final class AssetsTest extends TestCase {
 
@@ -37,13 +37,13 @@ final class AssetsTest extends TestCase {
 	public function test_register_assets_uses_the_shared_handle(): void {
 		Functions\expect( 'plugins_url' )
 			->twice()
-			->andReturnUsing( static fn( string $file ): string => 'https://example.test/vendor/lloc/ploetner-language/' . $file );
+			->andReturnUsing( static fn( string $file ): string => 'https://example.test/vendor/lloc/msls-integration/' . $file );
 
 		Functions\expect( 'wp_register_script' )
 			->once()
 			->with(
 				Assets::HANDLE,
-				'https://example.test/vendor/lloc/ploetner-language/assets/language-switcher.js',
+				'https://example.test/vendor/lloc/msls-integration/assets/language-switcher.js',
 				array(),
 				\Mockery::type( 'string' ),
 				array(
@@ -56,7 +56,7 @@ final class AssetsTest extends TestCase {
 			->once()
 			->with(
 				Assets::HANDLE,
-				'https://example.test/vendor/lloc/ploetner-language/assets/language-switcher.css',
+				'https://example.test/vendor/lloc/msls-integration/assets/language-switcher.css',
 				array(),
 				\Mockery::type( 'string' )
 			);

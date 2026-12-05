@@ -2,12 +2,12 @@
 /**
  * Language links from the Multisite Language Switcher.
  *
- * @package PloetnerLanguage
+ * @package MslsIntegration
  */
 
 declare(strict_types=1);
 
-namespace lloc\PloetnerLanguage;
+namespace lloc\MslsIntegration;
 
 /**
  * Reads the sites (languages) of the network from the Multisite Language

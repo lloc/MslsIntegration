@@ -1,23 +1,32 @@
-# ploetner-language
+# MslsIntegration
 
-Language links and the language switcher for the Ploetner sites (ploetner.dev, ploetner.cloud, msls.co), built on the [Multisite Language Switcher](https://wordpress.org/plugins/multisite-language-switcher/). One copy instead of one per brand plugin.
+Helpers for themes and plugins built on the [Multisite Language Switcher](https://wordpress.org/plugins/multisite-language-switcher/) (MLS): the language links of the current content and a lightweight language switcher. Used by the Ploetner sites (ploetner.dev, ploetner.cloud, msls.co).
 
 Works for any number of languages, in the order configured in MLS. Without MLS, or with a single language, it renders nothing.
 
 ## Install
 
-```bash
-composer require lloc/ploetner-language
+The package is not on Packagist. Add the GitHub repository to your plugin's `composer.json`:
+
+```json
+{
+    "repositories": [
+        { "type": "vcs", "url": "https://github.com/lloc/MslsIntegration" }
+    ],
+    "require": {
+        "lloc/msls-integration": "dev-main"
+    }
+}
 ```
 
-The package ships a script and base styles and builds their URLs with `plugins_url()`, so it has to live inside a plugin (its `vendor/`).
+It ships a script and base styles and builds their URLs with `plugins_url()`, so it has to live inside a plugin (its `vendor/`).
 
 ## Use
 
 ```php
-use lloc\PloetnerLanguage\Assets;
-use lloc\PloetnerLanguage\LanguageLinks;
-use lloc\PloetnerLanguage\Switcher;
+use lloc\MslsIntegration\Assets;
+use lloc\MslsIntegration\LanguageLinks;
+use lloc\MslsIntegration\Switcher;
 
 Assets::register(); // once, e.g. in the plugin bootstrap
 
@@ -40,13 +49,13 @@ return $html;
 
 ### `Switcher`
 
-`markup( $items, $label )` returns a `<details class="ploetner-lang">` with a globe toggle and the list. It works without JavaScript; the script only closes it on outside click or Escape. `$label` is the accessible name, translated by the caller (the package has no text domain).
+`markup( $items, $label )` returns a `<details class="msls-switcher">` with a globe toggle and the list. It works without JavaScript; the script only closes it on outside click or Escape. `$label` is the accessible name, translated by the caller (the package has no text domain). The `msls-switcher*` classes are the styling API.
 
 ### `Assets`
 
-One shared handle, `ploetner-language-switcher`, for script and style. When several plugins bundle the package, the first registration wins.
+One shared handle, `msls-integration-switcher`, for script and style. When several plugins bundle the package, the first registration wins.
 
-The base styles use only theme tokens (`surface`, `border`, `muted`, `primary`, `contrast`), so every brand variation of `ploetner-theme` colours them. Text uses `primary`, which meets 4.5:1 in every variation; `accent` does not on msls.co. Brand plugins add their own surface on top (for example glass on ploetner.cloud).
+The base styles read the theme's colour presets `surface`, `border`, `muted`, `primary` and `contrast`, with system-colour fallbacks for themes that lack them. Text uses `primary`, never `accent`.
 
 ## Development
 

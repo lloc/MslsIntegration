@@ -4,7 +4,7 @@ Guidance for coding agents in this repository.
 
 ## About
 
-`lloc/ploetner-language` is a small Composer library: language links from the Multisite Language Switcher (`LanguageLinks`), the markup of the family language switcher (`Switcher`) and its script and base styles (`Assets`, files in `assets/`). Namespace `lloc\PloetnerLanguage\`, code in `src/`.
+`lloc/msls-integration` is a small Composer library for themes and plugins built on the Multisite Language Switcher: language links of the current content (`LanguageLinks`), the markup of a lightweight language switcher (`Switcher`) and its script and base styles (`Assets`, files in `assets/`). Namespace `lloc\MslsIntegration\`, code in `src/`. Public on GitHub as `lloc/MslsIntegration` (like `MslsSelect`, `MslsMenu`), installed through a `vcs` repository entry (not on Packagist).
 
 ## Commands
 
@@ -18,13 +18,13 @@ composer qa                 # phpcs + phpstan + phpunit
 - PHP **8.1+**. A library: no output or hooks on include; `Assets::register()` is opt-in.
 - Any number of languages. Never assume two or a fixed set.
 - No text domain: callers pass translated strings (the switcher label).
-- Markup and classes (`ploetner-lang*`) are API for the brand plugins' CSS. Do not rename without updating them.
-- Base CSS uses theme tokens only; text in `primary`, never `accent` (fails contrast on msls.co).
+- Markup and classes (`msls-switcher*`) are API for the calling plugins' CSS. Do not rename without updating them.
+- Base CSS reads theme colour presets with system-colour fallbacks; text in `primary`, never `accent` (fails contrast on msls.co).
 - MLS is not a dependency. Its API is reached through injectable callables; `stubs/msls.php` is for PHPStan only.
 - Branch: `main`.
 
-## Ploetner family context
+## Users
 
-One base block theme (`ploetner-theme`) with a style variation per brand, plus one plugin per brand for its chrome and content (`ploetner-dev-blocks`, `ploetner-cloud-blocks`, planned `msls-blocks`). Shared pieces: `ploetner-site-txt`, the `lloc/seo` library and this package. Sites run as a WordPress multisite (ploetner.dev, ploetner.cloud, msls.co).
+The Ploetner brand plugins (`ploetner-dev-blocks`, `ploetner-cloud-blocks`, planned `msls-blocks`) on top of `ploetner-theme`. Sites run as a WordPress multisite (ploetner.dev, ploetner.cloud, msls.co).
 
-Vault notes: `~/Claude/Projects/Code/ploetner-language.md` (status, decisions) and `~/Claude/Code.md` (all repos). After significant changes add a dated line to the vault note.
+Vault notes: `~/Claude/Projects/Code/MslsIntegration.md` (status, decisions) and `~/Claude/Code.md` (all repos). After significant changes add a dated line to the vault note.

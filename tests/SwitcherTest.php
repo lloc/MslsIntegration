@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace lloc\PloetnerLanguageTests;
+namespace lloc\MslsIntegrationTests;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use lloc\PloetnerLanguage\Switcher;
+use lloc\MslsIntegration\Switcher;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \lloc\PloetnerLanguage\Switcher
+ * @covers \lloc\MslsIntegration\Switcher
  */
 final class SwitcherTest extends TestCase {
 
@@ -61,12 +61,12 @@ final class SwitcherTest extends TestCase {
 			'Choose language'
 		);
 
-		$this->assertStringStartsWith( '<details class="ploetner-lang">', $html );
+		$this->assertStringStartsWith( '<details class="msls-switcher">', $html );
 		$this->assertStringContainsString( 'aria-label="Choose language"', $html );
 		$this->assertSame( 4, substr_count( $html, '<li>' ) );
 		$this->assertSame( 1, substr_count( $html, 'aria-current="true"' ) );
-		$this->assertStringContainsString( 'hreflang="de-DE" lang="de-DE" aria-current="true"><span class="ploetner-lang__code">DE</span> Deutsch', $html );
-		$this->assertStringContainsString( 'hreflang="fr-FR" lang="fr-FR"><span class="ploetner-lang__code">FR</span> Français', $html );
+		$this->assertStringContainsString( 'hreflang="de-DE" lang="de-DE" aria-current="true"><span class="msls-switcher__code">DE</span> Deutsch', $html );
+		$this->assertStringContainsString( 'hreflang="fr-FR" lang="fr-FR"><span class="msls-switcher__code">FR</span> Français', $html );
 	}
 
 	public function test_values_are_escaped(): void {

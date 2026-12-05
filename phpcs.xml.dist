@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <ruleset name="wp-plugin-template">
-	<description>WordPress phpcs rules for the ploetner-language library.</description>
+	<description>WordPress phpcs rules for the msls-integration library.</description>
 
 	<file>src</file>
 	<file>tests</file>

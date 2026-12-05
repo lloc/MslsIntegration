@@ -2,12 +2,12 @@
 /**
  * Script and base styles of the language switcher.
  *
- * @package PloetnerLanguage
+ * @package MslsIntegration
  */
 
 declare(strict_types=1);
 
-namespace lloc\PloetnerLanguage;
+namespace lloc\MslsIntegration;
 
 /**
  * Registers the switcher script and its base styles under one shared handle.
@@ -18,7 +18,7 @@ namespace lloc\PloetnerLanguage;
  */
 class Assets {
 
-	public const HANDLE = 'ploetner-language-switcher';
+	public const HANDLE = 'msls-integration-switcher';
 
 	/**
 	 * Register on `init` (front end and editor).

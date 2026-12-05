@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace lloc\PloetnerLanguageTests;
+namespace lloc\MslsIntegrationTests;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use lloc\PloetnerLanguage\LanguageLinks;
+use lloc\MslsIntegration\LanguageLinks;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \lloc\PloetnerLanguage\LanguageLinks
+ * @covers \lloc\MslsIntegration\LanguageLinks
  */
 final class LanguageLinksTest extends TestCase {
 

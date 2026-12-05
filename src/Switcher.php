@@ -2,20 +2,20 @@
 /**
  * Markup of the language switcher.
  *
- * @package PloetnerLanguage
+ * @package MslsIntegration
  */
 
 declare(strict_types=1);
 
-namespace lloc\PloetnerLanguage;
+namespace lloc\MslsIntegration;
 
 /**
  * A minimal globe that opens the list of languages. Built on <details>, so it
  * works without JavaScript; the script in assets/ only closes it on outside
  * click or Escape. The list scales to any number of languages.
  *
- * Classes (`ploetner-lang*`) are shared by every Ploetner site. The base
- * styles live in assets/language-switcher.css, brand plugins add their own.
+ * Classes (`msls-switcher*`) are API for the calling plugin's CSS. The base
+ * styles live in assets/language-switcher.css.
  */
 class Switcher {
 
@@ -41,7 +41,7 @@ class Switcher {
 		$list = '';
 		foreach ( $items as $item ) {
 			$list .= sprintf(
-				'<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span class="ploetner-lang__code">%4$s</span> %5$s</a></li>',
+				'<li><a href="%1$s" hreflang="%2$s" lang="%2$s"%3$s><span class="msls-switcher__code">%4$s</span> %5$s</a></li>',
 				esc_url( $item['url'] ),
 				esc_attr( $item['locale'] ),
 				$item['current'] ? ' aria-current="true"' : '',
@@ -51,9 +51,9 @@ class Switcher {
 		}
 
 		return <<<HTML
-<details class="ploetner-lang">
-<summary class="ploetner-lang__toggle" aria-label="{$label}" title="{$label}">{$icon}</summary>
-<ul class="ploetner-lang__list">{$list}</ul>
+<details class="msls-switcher">
+<summary class="msls-switcher__toggle" aria-label="{$label}" title="{$label}">{$icon}</summary>
+<ul class="msls-switcher__list">{$list}</ul>
 </details>
 HTML;
 	}
@@ -64,7 +64,7 @@ HTML;
 	 * @return string
 	 */
 	public static function globe(): string {
-		return '<svg class="ploetner-lang__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">'
+		return '<svg class="msls-switcher__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">'
 			. '<circle cx="12" cy="12" r="9"/>'
 			. '<ellipse cx="12" cy="12" rx="4" ry="9"/>'
 			. '<path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/>'
